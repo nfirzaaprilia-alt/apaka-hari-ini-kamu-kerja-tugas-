@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apakah hari ini kamu kerja tugas?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }h1 {
+  color: black;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background-color: green;
+  color: white;
+}
+
+#noBtn {
+  background-color: red;
+  color: white;
+}
+
+#result {
+  font-size: 50px;
+  margin-top: 20px;
+}
+
+  </style>
+</head>
+<body>  <h1 id="question">Apakah hari ini kamu kerja tugas?</h1><button id="yesBtn">Iya</button> <button id="noBtn">Tidak</button>
+
+  <div id="result"></div>  <script>
+    let noBtn = document.getElementById("noBtn");
+    let yesBtn = document.getElementById("yesBtn");
+    let result = document.getElementById("result");
+    let question = document.getElementById("question");
+
+    let size = 1;
+    let forced = false;
+
+    noBtn.addEventListener("click", () => {
+      size += 0.5;
+      yesBtn.style.transform = `scale(${size})`;
+
+      if (!forced) {
+        question.innerText = "Apakah kamu yakin?";
+        forced = true;
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      if (forced) {
+        result.innerText = "🤭";
+      } else {
+        result.innerText = "😉";
+      }
+    });
+  </script></body>
+</html>
